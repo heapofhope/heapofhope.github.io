@@ -4,106 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Heap of Hope · LixNova</title>
-<meta name="description" content="LixNova 的个人主页。在海边看日落，也在这里分享我的作品。">
+<meta name="description" content="LixNova 的个人主页。在海边看日升月落，也在这里分享我的作品。">
 <meta name="theme-color" content="#071840">
 <meta property="og:image" content="https://heapofhope.github.io/coast.jpg">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/318492821?s=64">
-<link rel="preload" as="image" href="coast.jpg">
-<style>
-*{box-sizing:border-box}
-body{margin:0;color:#fff9e9;background:#091839;font:16px/1.6 system-ui,sans-serif}
-main{height:100vh;height:100dvh;min-height:430px;position:relative;isolation:isolate;overflow:hidden;--edge:6vw}
-.scene,.shade{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:65% 52%}
-.shade{z-index:-1;background:linear-gradient(180deg,#02092569,transparent 19%,transparent 77%,#04091ed9),radial-gradient(ellipse 53% 46% at 16% 33%,#04173e8f,transparent);transition:opacity .5s}
-header,nav,footer,.brand,a,button,.tools,.caption{display:flex;align-items:center}
-header,footer{position:absolute;left:var(--edge);right:var(--edge);justify-content:space-between}
-header{top:max(24px,env(safe-area-inset-top))}
-.brand{gap:12px;font:600 21px Georgia,serif}
-.brand img{border-radius:50%;width:43px;border:1px solid #fff9}
-nav{gap:clamp(20px,3vw,54px)}
-a,button{color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;padding:0;gap:8px}
-nav>*{font-size:15px;font-weight:500;min-height:42px;text-shadow:0 1px 5px #0a1837}
-nav>*:hover,.brand:hover{color:#ffd59e}
-svg{height:20px;width:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.intro{position:absolute;left:var(--edge);top:24%;text-shadow:0 2px 20px #0c1c4f66}
-h1{font:normal clamp(50px,min(7.6vw,13vh),148px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.052em;margin:0}
-em{font-weight:400;color:#ffe2ae}
-.intro p{margin:15px 0 0 4px;font:italic clamp(19px,1.85vw,33px)/1.4 Georgia,serif;letter-spacing:.01em}
-footer{bottom:max(28px,env(safe-area-inset-bottom));font-size:14px}
-.caption{gap:13px;text-shadow:0 1px 6px #121a33;letter-spacing:.04em}
-.caption svg{color:#ffda95;width:30px;height:30px}
-.tools{gap:12px}
-.round{width:46px;height:46px;justify-content:center;border-radius:50%;border:1px solid #fff6;background:#08163466;backdrop-filter:blur(12px)}
-.round:hover,.round[aria-pressed=true]{background:#fff3}
-header,.intro,.caption,#sound{transition:opacity .4s}
-.quiet :is(header,.intro,.caption,#sound,.shade){opacity:0;visibility:hidden}
-.quiet #view{opacity:.4}
-.quiet #view:hover,.quiet #view:focus{opacity:1}
-dialog{margin:auto;width:min(540px,92vw);padding:34px;color:inherit;background:#101e3be8;border:1px solid #ffffff40;backdrop-filter:blur(24px);border-radius:24px;box-shadow:0 22px 90px #04132a66}
-dialog::backdrop{background:#06132855}
-dialog button{position:absolute;right:18px;top:18px}
-h2{font:normal 34px Georgia,serif;margin:0 0 22px;color:#ffe2ae}
-dialog a{padding:18px 0;border-top:1px solid #fff3;align-items:start;justify-content:space-between}
-dialog a:hover{color:#ffdbad}
-small{display:block;font-size:14px;line-height:1.7;color:#dae3f6;margin-top:6px}
-dialog img{border-radius:50%;width:80px}
-.star{position:absolute;pointer-events:none;background:#ffe7bc;width:3px;height:3px;border-radius:100%;box-shadow:0 0 7px 1px #fff6c7;animation:shine 5s infinite alternate ease-in-out}
-@keyframes shine{0%,45%{opacity:.08}100%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.star{display:none}*{transition:none!important}}
-@media(max-aspect-ratio:1/1){
-.scene{object-position:75% center;top:auto;height:min(100%,155vw);mask-image:linear-gradient(transparent,#000 20%)}main{background:linear-gradient(#061744,#12367d 60%)} 
-.shade{background:linear-gradient(#041239b0,#071b5199 29%,transparent 53%,transparent 76%,#040b22dc)}
-.intro{top:22%}h1{font-size:13.3vw}.intro p{font-size:4.6vw;margin:10px 0}
-}
-@media(max-width:600px){
-main{--edge:5vw}.brand{font-size:18px;gap:7px}.brand img{width:34px}
-nav{gap:17px}nav>*{font-size:14px}nav a{font-size:0;gap:0}nav a svg{width:22px;height:22px}
-.caption{gap:6px;font-size:12px;letter-spacing:0}.caption svg{width:22px}
-.round{width:42px;height:42px}.tools{gap:8px}dialog{padding:26px}
-}
-@media(max-height:510px){header{top:10px}footer{bottom:14px}.intro{top:25%}.intro p{margin-top:4px}}
-</style>
+
+<link rel="stylesheet" href="town.css">
 </head>
 <body>
 <main>
-<img class="scene" src="coast.jpg" fetchpriority="high" alt="虎斑小猫坐在屋顶，看夕阳沉入海湾。">
+<img class="scene"  fetchpriority="high" alt="虎斑小猫坐在屋顶，望着海湾。">
 <div class="shade"></div>
-<header><a class="brand" href="https://github.com/heapofhope"><img src="https://avatars.githubusercontent.com/u/318492821?s=120" alt="">LixNova</a>
-<nav aria-label="主页导航"><button data-panel="works">作品</button><button data-panel="about">关于我</button>
-<a href="https://github.com/heapofhope" aria-label="GitHub"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2c-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .4.4.8 1 .8 2.1v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a></nav></header>
-<section class="intro" lang="en"><h1>Heap <em>of</em> Hope</h1><p>Little by little, a heap of hope.</p></section>
-<footer><div class="caption"><svg viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2M21 7l-2 2"/></svg>暮色海岸</div>
-<div class="tools"><button class="round" id="sound" title="听风铃" aria-label="听风铃" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></svg></button>
-<button class="round" id="view" aria-label="只看风景" title="只看风景" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></footer>
-</main>
-<dialog id="works" aria-labelledby="wt"><button class="round" aria-label="关闭">✕</button><h2 id="wt">作品</h2>
+<header><a class="brand" href="#home"><img src="https://avatars.githubusercontent.com/u/318492821?s=120" alt="">LixNova</a>
+<nav id="nav" aria-label="小镇导航"><a href="#home">首页</a><a href="#about">关于我</a><a href="#projects">作品集</a><a href="#journal">手记</a><a href="#footprints">足迹</a><a href="#timeline">成长</a><a href="#collections">收藏室</a></nav><a href="https://github.com/heapofhope" aria-label="GitHub"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2c-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .4.4.8 1 .8 2.1v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a><button id="toggle" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></header>
+<section class="intro" lang="en"><div class="kicker" lang="zh-CN">希望小镇</div><h1>Heap <em>of</em> Hope</h1><p>Little by little, a heap of hope.</p></section>
+<section class="panel" data-page="about" hidden tabindex="-1" aria-label="关于我"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">ABOUT</div><h2>关于我</h2><p>你好，我是 LixNova。这里是我放作品的小角落。屋顶上的小猫来自我的头像，海湾的光线会跟着你的时间变化。</p><p>想在这里多待一会儿，可以点右下角的声波听听风铃。</p><a href="https://github.com/heapofhope">@heapofhope ↗</a></section>
+<section class="panel" data-page="projects" hidden tabindex="-1" aria-label="作品集"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">PROJECTS</div><h2>作品集</h2>
 <a href="https://github.com/heapofhope/Anvilcraft"><span>Anvilcraft<small>为 DeepSeek Harness 设计的三栏工作台原型，把对话、执行轨迹和文件放在同一个视野里。</small></span>↗</a>
 <a href="https://github.com/heapofhope/heapofhope.github.io"><span>Heap of Hope<small>你正在看的这片海。看看插画、星光和风铃是怎样组合到一起的。</small></span>↗</a>
-</dialog>
-<dialog id="about" aria-labelledby="at"><button class="round" aria-label="关闭">✕</button><img alt="小猫头像" src="https://avatars.githubusercontent.com/u/318492821?s=180"><h2 id="at">Hi, I’m LixNova.</h2><p>这里是我放作品的小角落。屋顶上的猫来自我的头像，傍晚的海风里藏了一串风铃。点一下右下角的声波，就能听见它。</p><a href="https://github.com/heapofhope">@heapofhope ↗</a></dialog>
-<script>
-const $=s=>document.querySelector(s), main=$('main'), view=$('#view'), sound=$('#sound');
-for(let i=0;i<26;i++){
- const star=document.createElement('i');star.className='star';
- star.style.cssText='left:'+Math.random()*80+'%;top:'+Math.random()*25+'%;animation-delay:-'+Math.random()*10+'s';
- main.append(star)
-}
-document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>$('#'+b.dataset.panel).showModal());
-document.querySelectorAll('dialog').forEach(d=>{d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()}});
-function label(b,on,title){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',title);b.title=title}
-view.onclick=()=>{const q=main.classList.toggle('quiet');label(view,q,q?'恢复界面':'只看风景')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&main.classList.contains('quiet'))view.click()});
-let ctx,timer;
-function ring(){
- const t=ctx.currentTime;
- const f=[659.25,783.99,880,987.77,1174.66][Math.floor(Math.random()*5)];
- for(const [multiple,amp] of [[1,.045],[2.01,.009],[3.92,.003]]){
- const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*multiple;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.02);g.gain.exponentialRampToValueAtTime(.00001,t+4/multiple);
- o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+4.1)
- }
- timer=setTimeout(ring,1200+Math.random()*3500)
-}
-sound.onclick=()=>{if(ctx){clearTimeout(timer);ctx.close();ctx=null;label(sound,false,'听风铃')}else{ctx=new AudioContext();ctx.resume();ring();label(sound,true,'关闭风铃')}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)sound.click()});
-</script></body></html>
+</section>
+<section class="panel" data-page="journal" hidden tabindex="-1" aria-label="手记"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">JOURNAL</div><h2>手记</h2><p>这里会收录开发笔记和生活随笔。</p><small>第一篇手记尚未发布。</small></section>
+<section class="panel" data-page="footprints" hidden tabindex="-1" aria-label="足迹"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">FOOTPRINTS</div><h2>足迹</h2><p>留给旅途中的照片、路线和沿途故事。</p><small>旅行相册筹备中。</small></section>
+<section class="panel" data-page="timeline" hidden tabindex="-1" aria-label="成长"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">TIMELINE</div><h2>成长</h2><div class="entry"><time>2026.12</time><div><h3>希望小镇上线</h3><small>从 GitHub 主页的一张落日横幅，到有晨昏变化的海边屋顶。</small></div></div><a href="https://github.com/heapofhope/Anvilcraft"><time>2026.08</time><span>Anvilcraft ↗<small>第一个公开仓库，尝试把工程工具放进三栏工作台。</small></span></a></section>
+<section class="panel" data-page="collections" hidden tabindex="-1" aria-label="收藏室"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">COLLECTIONS</div><h2>收藏室</h2><p>这个角落留给书、音乐和常用的工具。</p><small>收藏清单整理中。</small></section>
+<footer><div class="caption"><time></time><span></span></div>
+<div class="tools"><div id="switcher" role="group" aria-label="选择时段" hidden></div><button id="mode" aria-expanded="false" aria-controls="switcher"></button><button class="round" id="sound" title="听风铃" aria-label="听风铃" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></svg></button>
+<button class="round" id="view" aria-label="只看风景" title="只看风景" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></footer>
+</main>
+<noscript><style>.scene{background:url(coast.jpg) center/cover}</style>请启用 JavaScript 以浏览小镇。</noscript>
+<script src="town.js"></script></body></html>
