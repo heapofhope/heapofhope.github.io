@@ -8,12 +8,12 @@ function livingShore(layer){
   return el.getContext('2d')
  }
  // Cache each joint's texture and soft boundary just once per time of day.
- function cut(x,y,w,h,path,soft=4,sx=x,sy=y){
+ function cut(x,y,w,h,path,soft=4,sx=x,sy=y,sw=w){
   const a=surface(w,h)
   a.save();a.shadowColor='black';a.shadowBlur=soft;a.shadowOffsetX=2048
   a.translate(-2048-x,-y);a.fill(new Path2D(path));a.restore()
   a.globalCompositeOperation='source-in'
-  a.drawImage(source,sx,sy,w,h,0,0,w,h)
+  a.drawImage(source,sx,sy,sw,h,0,0,w,h)
   return ()=>g.drawImage(a.canvas,x,y)
  }
  function joint(x,y,r,draw){
@@ -49,7 +49,10 @@ function livingShore(layer){
   const right=cut(1260,411,83,92,'M1277 462L1314 423L1326 476L1283 477Z',5)
   const tip=cut(1155,666,105,98,'M1160 714Q1169 662 1204 683L1218 696L1245 714L1232 748L1195 742Z',4)
   const underTail=cut(1155,666,105,98,'M1165 722L1171 679L1202 677L1219 701L1213 728L1198 741Z',6,1065,687)
-  const sky=cut(1442,322,102,203,'M1488 332H1501V346L1528 356V408H1516L1512 483L1509 520L1464 516L1477 411L1457 404L1459 357L1487 346Z',6,1367,322)
+  // Sample the unobstructed ridge on the right, keeping the horizon at its original height.
+  const domeBack=cut(1442,322,102,100,'M1487 334H1500V344L1532 353V411H1455V354L1487 344Z',6,1367,322)
+  const ridge=cut(1457,392,78,137,'M1485 399H1505V420L1520 421L1518 487L1509 522H1461L1474 433L1484 422Z',6,1516,392,43)
+  const sky=()=>{domeBack();ridge()}
   const glass=cut(1455,340,78,72,'M1490 343H1498V351C1527 354 1532 397 1512 401Q1494 406 1470 401C1454 381 1467 355 1490 351Z',1)
   const tag=cut(1462,419,59,103,'M1481 429L1511 427Q1515 461 1501 514L1468 509Q1484 474 1481 429Z',1)
   const clouds=surface(1200,440),mask=surface(1200,440)
