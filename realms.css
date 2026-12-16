@@ -7,7 +7,7 @@ a,button{color:inherit;font:inherit;text-decoration:none;-webkit-tap-highlight-c
 button{appearance:none;background:none;cursor:pointer;border:0;padding:0}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f4b05b;outline-offset:4px;border-radius:4px}
 svg{width:1.22em;vertical-align:middle;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-main{position:fixed;inset:0;isolation:isolate;overflow:hidden;user-select:none;--dark:#141316;--left:var(--dark);--right:#fff8ef;--lift:0 2px 10px #000a}
+main{position:fixed;inset:0;isolation:isolate;overflow:hidden;overflow:clip;user-select:none;--dark:#141316;--left:var(--dark);--right:#fff8ef;--lift:0 2px 10px #000a}
 #sky,#world,#world img,.shade,#mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #sky{background:linear-gradient(135deg,#bac5d5,#203956 57%,#0c1930);transition:background .5s}
 #world{right:auto;bottom:auto;pointer-events:auto}
@@ -99,11 +99,11 @@ fieldset button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);ba
 .hint{font-size:14px;margin-bottom:20px}
 #view{width:100%;padding:12px 0;border-top:1px solid #ffd89855;display:flex;justify-content:space-between}
 @media(max-aspect-ratio:6/5){
-  #world{mask-image:linear-gradient(transparent,#000 11%,#000 83%,transparent)}
   #sky{background:radial-gradient(ellipse at 0 3%,#d5d5dd,transparent 52%),linear-gradient(160deg,#6a7d93,#13304a 45%,#081829 85%)}
   main.day #sky{background:linear-gradient(165deg,#f7ece1,#c8cbd6 45%,#243851 85%,#0c1e32)}
   main.night #sky{background:linear-gradient(#06162e,#0a2541,#020e20)}
   header{inset-inline:5%}
+  #world{mask-image:linear-gradient(transparent,#000 12%,#000 83%,transparent)}
   h1{top:10%;left:6%;width:21vw;font-size:1.57vw}
   .clock{top:11%;right:5%}
   footer{inset-inline:3%}

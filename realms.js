@@ -120,6 +120,7 @@ wheel.onpointerup=e=>{
  wheelStart=null
 }
 function route(){
+ home.scrollTop=home.scrollLeft=0
  const page=Array.from(pages.querySelectorAll('article')).find(a=>a.dataset.page===location.hash.slice(1))
  for(const p of pages.querySelectorAll('article'))p.hidden=p!==page
  if(!page){if(pages.open)pages.close();return}
@@ -129,7 +130,7 @@ function route(){
  pages.scrollTop=0;page.focus({preventScroll:true})
 }
 window.addEventListener('hashchange',route)
-pages.onclose=()=>{if(pages.querySelector('article:not([hidden])'))history.replaceState(null,'','#home')}
+pages.onclose=()=>{home.scrollTop=home.scrollLeft=0;if(pages.querySelector('article:not([hidden])'))history.replaceState(null,'','#home')}
 for(const dlg of [drawer,pages])dlg.addEventListener('click',e=>{
  if(e.target!==dlg)return
  const r=dlg.getBoundingClientRect()
