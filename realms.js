@@ -4,6 +4,8 @@ const $=id=>document.getElementById(id),home=$('home'),drawer=$('drawer'),pages=
 const world=$('world'), input=$('timeSlider'), lamp=$('lamp'), sound=$('sound')
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(n,b)), reduced=matchMedia('(prefers-reduced-motion:reduce)')
 let level=2, weather='clear', mode='50', value=50, quality='auto', tween=0, wheelStart=null
+// The requested stop stays fixed while the dial moves between paintings.
+let destination=50, snow=0, neon=0, lastDirection=0
 let surface, effects
 const read=(k,f)=>{try{return localStorage.getItem('realms-'+k)||f}catch{return f}}
 const keep=(k,v)=>{try{localStorage.setItem('realms-'+k,v)}catch{}}
@@ -33,7 +35,7 @@ select('quality',read('quality','auto'))
 reduced.addEventListener('change',size)
 new ResizeObserver(size).observe(home)
 window.addEventListener('resize',size)
-const model={get value(){return value},get weather(){return weather}}
+const model={get value(){return value},get snow(){return snow},get neon(){return neon},get weather(){return weather}}
 effects=window.realmLight?.($('mist'),model)
 size()
 let ticks=''
@@ -48,12 +50,16 @@ function reveal(el,amount,direction){
  const p=amount*116-8
  el.style.maskImage=amount===1||!amount?'none':'linear-gradient('+direction+'deg, black '+(p-8)+'%, transparent '+(p+8)+'%)'
 }
-function paint(n){
- value=clamp(n,0,100)
- reveal($('snow'),clamp((50-value)/50),250)
- reveal($('neon'),clamp((value-50)/50),250)
- home.classList.toggle('night',value>87)
- home.classList.toggle('day',value<39)
+function paint(cold,city){
+ snow=clamp(cold);neon=clamp(city)
+ value=clamp(50*(1-snow+neon),0,100)
+ // Snow enters from the left, neon from the right. On an end-to-end
+ // transition the city wipes directly over snow, keeping the gate covered.
+ const direct=snow+neon>=1-1e-9
+ reveal($('snow'),direct&&snow>0?1:snow,70)
+ reveal($('neon'),neon,250)
+ home.classList.toggle('night',neon>.81)
+ home.classList.toggle('day',snow>.81)
  const k=value/100
  input.value=Math.round(value)
  const slider=input.parentNode
@@ -62,13 +68,25 @@ function paint(n){
  input.setAttribute('aria-valuetext',value<25?'雪霁':value>75?'霓虹':'两界')
  mark('phases',mode)
 }
+function stop(){
+ cancelAnimationFrame(tween);tween=0;lastDirection=0
+}
 function go(n,instant=false){
- cancelAnimationFrame(tween)
- const from=value,start=performance.now()
- if(instant||!level||reduced.matches||n===from){paint(n);return}
+ if(!instant&&n===destination&&tween){mark('phases',mode);return}
+ stop()
+ destination=n
+ const fromSnow=snow,fromNeon=neon,start=performance.now()
+ const toSnow=clamp((50-n)/50),toNeon=clamp((n-50)/50)
+ if(instant||!level||reduced.matches||(fromSnow===toSnow&&fromNeon===toNeon)){
+  paint(toSnow,toNeon);return
+ }
+ mark('phases',mode)
  function step(now){
-  const p=clamp((now-start)/1100);paint(from+(n-from)*(p*p*(3-2*p)))
-  if(p<1)tween=requestAnimationFrame(step)
+  const p=clamp((now-start)/1100)
+  if(p>=1){tween=0;lastDirection=0;paint(toSnow,toNeon);return}
+  const k=p*p*(3-2*p)
+  paint(fromSnow+(toSnow-fromSnow)*k,fromNeon+(toNeon-fromNeon)*k)
+  tween=requestAnimationFrame(step)
  }
  tween=requestAnimationFrame(step)
 }
@@ -77,7 +95,7 @@ function clock(){
  $('clock').querySelector('time').textContent=now.toTimeString().slice(0,5)
  $('hour').textContent='子丑寅卯辰巳午未申酉戌亥'[Math.floor((h+1)/2)%12]+'时'
  $('dayIcon').textContent=h>=6&&h<18?'☼':'☾'
- if(mode==='auto'){
+ if(mode==='auto'&&!wheelStart){
   // Visit both halves of the gate at dawn and dusk.
   const light=hours<5||hours>=21?100:hours<8?(8-hours)/3*100:hours<16?0:(hours-16)*20
   go(light)
@@ -90,34 +108,59 @@ function manual(n,instant=false){
 function choose(v){
  if(v==='auto'){mode='auto';keep('auto','yes');clock();mark('phases','auto')}
  else manual(+v)
- drawer.close();tone(440,.08)
+ if(drawer.open)drawer.close()
+ tone(440,.08)
 }
 group('phases',choose)
-paint(50)
+paint(0,0)
 if(read('auto','no')==='yes')mode='auto'
 clock();setInterval(clock,15000)
 function bump(d){
- const n=d>0?(value<48?50:value<98?100:0):(value>52?50:value>2?0:100)
- manual(n);tone([392,523,659][n/50])
+ if(tween&&lastDirection===d)return
+ const pos=destination
+ const n=d>0?(pos<48?50:pos<98?100:0):(pos>52?50:pos>2?0:100)
+ manual(n);lastDirection=d;tone([392,523,659][n/50])
 }
 $('back').onclick=()=>bump(-1)
 $('forward').onclick=$('cycle').onclick=()=>bump(1)
 input.oninput=()=>manual(+input.value,true)
 input.onchange=()=>tone(392+value*3)
 const wheel=$('wheel')
+// Only the exposed hour medallions are tappable. Their centres stay
+// within a few pixels of these coordinates across all three paintings.
+const hours=[
+ [836,105,100], [996,149,100], [1089,246,100], [1128,371,50],
+ [1118,492,0], [518,519,0], [579,249,50], [671,150,100]
+]
+function hourAt(e){
+ const x=(e.clientX-surface.x)/surface.sx,y=(e.clientY-surface.y)/surface.sy
+ return hours.find(([cx,cy])=>Math.hypot(x-cx,y-cy)<55)
+}
 wheel.onpointerdown=e=>{
- if(e.button!==0)return
- cancelAnimationFrame(tween);wheelStart={x:e.clientX,value};wheel.setPointerCapture(e.pointerId)
+ if(e.button!==0||wheelStart)return
+ wheelStart={id:e.pointerId,x:e.clientX,y:e.clientY,drag:false}
+ wheel.setPointerCapture(e.pointerId)
 }
 wheel.onpointermove=e=>{
- if(!wheelStart)return
- const delta=(e.clientX-wheelStart.x)/Math.min(surface.w*.52,680)
- manual(wheelStart.value+delta*100,true)
+ const start=wheelStart
+ if(!start||start.id!==e.pointerId)return
+ if(!start.drag){
+  if(Math.hypot(e.clientX-start.x,e.clientY-start.y)<6)return
+  start.drag=true;start.value=value
+ }
+ const delta=(e.clientX-start.x)/Math.min(surface.w*.52,680)
+ manual(start.value+delta*100,true)
 }
-wheel.onlostpointercapture=()=>{wheelStart=null}
+wheel.onlostpointercapture=wheel.onpointercancel=e=>{
+ if(wheelStart?.id===e.pointerId)wheelStart=null
+}
 wheel.onpointerup=e=>{
- if(wheelStart&&Math.abs(e.clientX-wheelStart.x)<5)bump(1)
+ const start=wheelStart
+ if(!start||start.id!==e.pointerId)return
  wheelStart=null
+ if(start.drag||Math.hypot(e.clientX-start.x,e.clientY-start.y)>=6)return
+ const hour=hourAt(e)
+ if(hour)choose(String(hour[2]))
 }
 function route(){
  home.scrollTop=home.scrollLeft=0

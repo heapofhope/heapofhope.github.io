@@ -44,7 +44,7 @@ window.realmLight=function(canvas,scene){
   }
  }
  function gate(){
-  const v=scene.value,night=v>79,day=v<17,age=t-pulse
+  const v=scene.value,night=scene.neon>.61,day=scene.snow>.38,age=t-pulse
   const surge=age<3.2?sin(PI*age/3.2):0
   const lantern=night?720:731
   glow(lantern,518,63+9*sin(t*2)+75*surge,.36+.08*sin(t*3.9)+.5*surge)
@@ -61,7 +61,7 @@ window.realmLight=function(canvas,scene){
    dot(x,y,j===0?3.6:1.22,'#fff9ca',fade*.87)
   }
   if(v>0&&v<100){
-   const u=(v%50)/50
+   const u=scene.neon||1-scene.snow
    if(u>.01&&u<.99){
     // Follow the same 250-degree sweep used by the scene's CSS mask.
     const x=1672-(u*1.16-.08)*2014
