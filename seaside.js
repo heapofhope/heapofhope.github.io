@@ -4,6 +4,8 @@
 const canvas=$('#air'), c=canvas.getContext('2d'), cat=$('#kitten'), bell=$('#bell'), face=$('#look')
 const settings=$('#studio'), button=$('#effects'), reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const {sin,cos,PI,random,exp,min,max}=Math, tau=2*PI
+const layer=$('#living'), animateShore=livingShore(layer)
+let lit=0,bellX=1493,pixel=1
 let quality, weather, level, phase, w,h,s,ox,oy,ratio,t=0,last=0,frame=0,pet=0,ring=0,wind=0
 let curiosity=19+random()*24, nextMeteor=2,nextFlock=.3,  mx=0,my=0,dx=0,dy=0
 const select=(id,items,fallback,apply)=>{
@@ -37,10 +39,13 @@ function resize(){
  cat.hidden=ox+s*1255>w||oy+s*505>h
  bell.hidden=ox+s*1493>w||oy+s*380>h
  ratio=min(devicePixelRatio||1,[.6,.78,1,1.5][level],Math.sqrt(2500000/(w*h)))
+ pixel=min(devicePixelRatio||1,level===3?1.5:1.15,Math.sqrt(3400000/(w*h)))
+ layer.width=Math.round(w*pixel);layer.height=Math.round(h*pixel)
+ layer.style.maskImage=w<=h?'linear-gradient(transparent '+oy+'px,black '+(oy+188*s)+'px)':'none'
  canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
 }
 function light(name){
- phase=name;face.hidden=true;pet=0;face.src='cat-'+name+'.jpg'
+ lit=t;phase=name;face.hidden=true;pet=0;face.src='cat-'+name+'.jpg'
  nextMeteor=t+1.6;nextFlock=t+.5;flock=null;meteor=null
  resize();start()
 }
@@ -180,12 +185,12 @@ function response(){
  }
  if(t<ring){
   const k=1-(ring-t)/1.8
-  halo(1492,380,64,'#ffeaad',.35*(1-k))
+  halo(bellX,380,64,'#ffeaad',.35*(1-k))
   c.strokeStyle='#fff4bf';c.lineWidth=1.65
   for(let i=0;i<3;i++){
    const p=(k-i*.14)*1.5;if(p<0||p>1)continue
    c.globalAlpha=.85*(1-p)
-   for(const angle of [0,PI]){c.beginPath();c.arc(1492,380,37+37*p,angle-.54,angle+.54);c.stroke()}
+   for(const angle of [0,PI]){c.beginPath();c.arc(bellX,380,37+37*p,angle-.54,angle+.54);c.stroke()}
   }
  }
 }
@@ -260,9 +265,12 @@ function render(now){
    face.hidden=false;clearTimeout(hideFace);hideFace=setTimeout(()=>face.hidden=true,2100)
   }
  }
+ bellX=animateShore(current,{t,dt,phase,wind,ring,pet,drift,looking:!face.hidden,
+  ratio:pixel,ox,oy,s,fade:min(1,max(0,(t-lit-.65)*3))})
  sea();garden();response();c.restore();sky();breeze()
 }
 function start(){
+ layer.hidden=!level||document.hidden
  cancelAnimationFrame(frame);last=0
  if(!level||document.hidden){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);return}
  if(phase)frame=requestAnimationFrame(render)

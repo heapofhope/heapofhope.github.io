@@ -134,8 +134,8 @@ footer{font-size:13px;bottom:max(22px,env(safe-area-inset-bottom))}
 #studio small{border-top:1px solid #fff2;padding-top:12px;font-size:13px}
 #effects[aria-expanded=true]{background:#ffffff38}
 .quiet :is(#studio,#effects){visibility:hidden}
-main[data-weather=rain] .scene,main[data-weather=rain] #look{filter:saturate(.52) brightness(.74)}
-main[data-weather=snow] .scene,main[data-weather=snow] #look{filter:saturate(.62)}
+main[data-weather=rain] .scene,main[data-weather=rain] :is(#look,#living){filter:saturate(.52) brightness(.74)}
+main[data-weather=snow] .scene,main[data-weather=snow] :is(#look,#living){filter:saturate(.62)}
 main[data-still] *{transition:none!important}
 @media(max-width:420px){.tools{gap:5px}.round{width:39px;height:39px}#mode{height:39px;padding:0 9px;font-size:12px}.caption time{font-size:14px}}
 @media(max-width:350px){.caption{display:none}footer{justify-content:flex-end}}
