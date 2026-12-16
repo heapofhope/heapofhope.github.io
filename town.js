@@ -1,11 +1,5 @@
 
 const $=s=>document.querySelector(s), main=$('main'), view=$('#view'), sound=$('#sound');
-for(let i=0;i<26;i++){
- const star=document.createElement('i');star.className='star';
- star.style.cssText='left:'+Math.random()*80+'%;top:'+Math.random()*25+'%;animation-delay:-'+Math.random()*10+'s';
- main.append(star)
-}
-
 const nav=$('#nav'),toggle=$('#toggle'),mode=$('#mode'),picker=$('#switcher');
 function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',open)}
 function options(open){picker.hidden=!open;mode.setAttribute('aria-expanded',open)}
@@ -30,7 +24,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);route();
 document.addEventListener('keydown',e=>{
- if(e.key!=='Escape')return;
+ if(e.key!=='Escape'||!$('#studio').hidden)return;
  if(!picker.hidden){options(false);mode.focus()}
  else if(nav.classList.contains('open')){menu(false);toggle.focus()}
  else if(main.classList.contains('quiet'))view.click();
@@ -55,6 +49,7 @@ function switchScene(t){
   const before=current;
   next.style.opacity=0;before.after(next);current=next;
   document.documentElement.dataset.time=t;
+  window.dispatchEvent(new CustomEvent('coastchange',{detail:t}));
   $('.caption span').textContent=phases[t][1];
   next.getBoundingClientRect();next.style.opacity=1;
   setTimeout(()=>before.remove(),1050)
@@ -79,16 +74,3 @@ for(const [id,[title,note,path]] of Object.entries(phases)){
 tick();setInterval(tick,15000);document.addEventListener('visibilitychange',tick);
 function label(b,on,title){b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',title);b.title=title}
 view.onclick=()=>{const q=main.classList.toggle('quiet');label(view,q,q?'恢复界面':'只看风景')};
-let ctx,timer;
-function ring(){
- const t=ctx.currentTime;
- const f=[659.25,783.99,880,987.77,1174.66][Math.floor(Math.random()*5)];
- for(const [multiple,amp] of [[1,.045],[2.01,.009],[3.92,.003]]){
- const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f*multiple;
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(amp,t+.02);g.gain.exponentialRampToValueAtTime(.00001,t+4/multiple);
- o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+4.1)
- }
- timer=setTimeout(ring,1200+Math.random()*3500)
-}
-sound.onclick=()=>{if(ctx){clearTimeout(timer);ctx.close();ctx=null;label(sound,false,'听风铃')}else{ctx=new AudioContext();ctx.resume();ring();label(sound,true,'关闭风铃')}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ctx)sound.click()});
