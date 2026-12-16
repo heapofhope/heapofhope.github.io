@@ -3,45 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Heap of Hope · LixNova</title>
-<meta name="description" content="LixNova 的个人主页。在海边看日升月落，也在这里分享我的作品。">
-<meta name="theme-color" content="#071840">
-<meta property="og:image" content="https://heapofhope.github.io/coast.jpg">
-<link rel="icon" href="https://avatars.githubusercontent.com/u/318492821?s=64">
-
-<link rel="stylesheet" href="town.css?v=shore3">
+<title>两界 · LixNova — Heap of Hope</title>
+<meta name="description" content="我是 LixNova。在雪山和未来城之间，分享我的作品、手记和足迹。">
+<meta name="theme-color" content="#0a1626">
+<meta property="og:title" content="两界 · LixNova">
+<meta property="og:image" content="https://heapofhope.github.io/rift.jpg">
+<link rel="icon" href="eclipse.svg" type="image/svg+xml">
+<link rel="stylesheet" href="realms.css?v=1">
+<link rel="preload" href="rift.jpg" as="image">
 </head>
 <body>
-<main>
-<img class="scene"  fetchpriority="high" alt="虎斑小猫坐在屋顶，望着海湾。">
-<canvas id="living" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none"></canvas>
-<img id="look" alt="" hidden>
-<canvas id="air" aria-hidden="true"></canvas>
-<button class="hot" id="kitten" aria-label="摸摸小猫" title="摸摸小猫"></button>
-<button class="hot" id="bell" aria-label="轻触风铃" title="轻触风铃"></button>
-<div class="shade"></div>
-<header><a class="brand" href="#home"><img src="https://avatars.githubusercontent.com/u/318492821?s=120" alt="">LixNova</a>
-<nav id="nav" aria-label="小镇导航"><a href="#home">首页</a><a href="#about">关于我</a><a href="#projects">作品集</a><a href="#journal">手记</a><a href="#footprints">足迹</a><a href="#timeline">成长</a><a href="#collections">收藏室</a></nav><a href="https://github.com/heapofhope" aria-label="GitHub"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.7-1.4-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.4 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6a4.7 4.7 0 0 1 1.3-3.2c-.1-.3-.6-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.2 2.9.1 3.2a4.7 4.7 0 0 1 1.3 3.2c0 4.7-2.8 5.7-5.5 6 .4.4.8 1 .8 2.1v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub</a><button id="toggle" aria-label="导航菜单" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></header>
-<section class="intro" lang="en"><div class="kicker" lang="zh-CN">希望小镇</div><h1>Heap <em>of</em> Hope</h1><p>Little by little, a heap of hope.</p></section>
-<section class="panel" data-page="about" hidden tabindex="-1" aria-label="关于我"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">ABOUT</div><h2>关于我</h2><p>你好，我是 LixNova。这里是我放作品的小角落。屋顶上的小猫来自我的头像，海湾的光线会跟着你的时间变化。</p><p>想在这里多待一会儿，可以点右下角的声波听听风铃。</p><a href="https://github.com/heapofhope">@heapofhope ↗</a></section>
-<section class="panel" data-page="projects" hidden tabindex="-1" aria-label="作品集"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">PROJECTS</div><h2>作品集</h2>
-<a href="https://github.com/heapofhope/Anvilcraft"><span>Anvilcraft<small>为 DeepSeek Harness 设计的三栏工作台原型，把对话、执行轨迹和文件放在同一个视野里。</small></span>↗</a>
-<a href="https://github.com/heapofhope/heapofhope.github.io"><span>Heap of Hope<small>你正在看的这片海。看看插画、星光和风铃是怎样组合到一起的。</small></span>↗</a>
-</section>
-<section class="panel" data-page="journal" hidden tabindex="-1" aria-label="手记"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">JOURNAL</div><h2>手记</h2><p>这里会收录开发笔记和生活随笔。</p><small>第一篇手记尚未发布。</small></section>
-<section class="panel" data-page="footprints" hidden tabindex="-1" aria-label="足迹"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">FOOTPRINTS</div><h2>足迹</h2><p>留给旅途中的照片、路线和沿途故事。</p><small>旅行相册筹备中。</small></section>
-<section class="panel" data-page="timeline" hidden tabindex="-1" aria-label="成长"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">TIMELINE</div><h2>成长</h2><div class="entry"><time>2026.12</time><div><h3>希望小镇上线</h3><small>从 GitHub 主页的一张落日横幅，到有晨昏变化的海边屋顶。</small></div></div><a href="https://github.com/heapofhope/Anvilcraft"><time>2026.08</time><span>Anvilcraft ↗<small>第一个公开仓库，尝试把工程工具放进三栏工作台。</small></span></a></section>
-<section class="panel" data-page="collections" hidden tabindex="-1" aria-label="收藏室"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">COLLECTIONS</div><h2>收藏室</h2><p>这个角落留给书、音乐和常用的工具。</p><small>收藏清单整理中。</small></section>
-<footer><div class="caption"><time></time><span></span></div>
-<div class="tools"><div id="switcher" role="group" aria-label="选择时段" hidden></div><button id="mode" aria-expanded="false" aria-controls="switcher"></button><button class="round" id="effects" aria-expanded="false" aria-controls="studio" aria-label="风景设置" title="风景设置"><svg viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
-<div id="studio" hidden>
-<strong>风景设置</strong>
-<fieldset><legend>天气</legend><div id="weather"></div></fieldset>
-<fieldset><legend>动效画质</legend><div id="quality"></div></fieldset>
-<small>点点小猫，看它回头。开启声音后，轻触风铃或听听海浪。</small>
-</div>
-<button class="round" id="sound" title="开启海浪和风铃" aria-label="开启海浪和风铃" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4"/></svg></button>
-<button class="round" id="view" aria-label="只看风景" title="只看风景" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></footer>
+<main id="home">
+  <div id="sky" aria-hidden="true"></div>
+  <div id="world">
+    <img id="rift" src="rift.jpg" fetchpriority="high" alt="白龙低头靠近舟上的红灯，星盘横跨雪峰和未来城。">
+    <img id="snow" fetchpriority="low" src="snow.jpg" alt="">
+    <img id="neon" fetchpriority="low" src="neon.jpg" alt="">
+    <div id="wheel" aria-hidden="true"></div>
+    <button id="lamp" title="点亮引龙灯" aria-label="点亮引龙灯"></button>
+  </div>
+  <canvas id="mist" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <header>
+    <a class="brand" href="#home"><img src="eclipse.svg" alt="">LixNova</a>
+    <div class="utility">
+      <button id="sound" aria-label="开启环境音" title="开启环境音" aria-pressed="false"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M2 13v4M7 9v12M12 3v24M17 6v18M22 10v10M27 7v16M31 13v4"/></svg></button>
+      <a href="https://github.com/heapofhope" class="github">GitHub <span>↗</span></a>
+      <button id="menu" aria-haspopup="dialog" aria-label="导航和风景设置" title="导航和风景设置"><svg viewBox="0 0 32 24"><path d="M1 3H31M1 12H31M1 21H31"/></svg></button>
+    </div>
+  </header>
+  <h1><img src="ink.png" alt="两界"><i aria-hidden="true">拾<br>光</i><small lang="en">Heap of Hope</small></h1>
+  <button class="clock" id="clock" aria-label="设置星盘时间" aria-haspopup="dialog" title="设置星盘时间">
+    <span id="dayIcon" aria-hidden="true">☾</span><time></time><span id="hour"></span>
+  </button>
+  <footer>
+    <a class="pool" href="#about">关于我</a><a class="pool" href="#projects">作品</a>
+    <div id="dial">
+      <button id="back" aria-label="上一时段"><svg viewBox="0 0 20 32"><path d="M17 3L4 16 17 29"/></svg></button>
+      <div class="slider">
+        <svg class="scale" viewBox="0 0 400 50" aria-hidden="true"><path d="M8 42 Q200 -20 392 42"/><path id="ticks"/></svg>
+        <span class="pearl"></span>
+        <input type="range" id="timeSlider" min="0" max="100" step="1" value="50" aria-label="转动星盘，从雪山到未来城">
+        <button id="cycle" title="切换画境">转动星盘</button>
+      </div>
+      <button id="forward" aria-label="下一时段"><svg viewBox="0 0 20 32"><path d="M3 3L16 16 3 29"/></svg></button>
+    </div>
+    <a class="pool" href="#journal">手记</a><a class="pool" href="#footprints">足迹</a>
+  </footer>
+  <button id="exit" hidden>返回主页</button>
 </main>
-<noscript><style>.scene{background:url(coast.jpg) center/cover}</style>请启用 JavaScript 以浏览小镇。</noscript>
-<script src="town.js?v=wind2"></script><script src="living.js?v=4"></script><script src="seaside.js?v=3"></script></body></html>
+<dialog id="drawer" aria-label="导航和风景设置">
+  <form method="dialog"><button class="close" aria-label="关闭菜单">✕</button></form>
+  <div class="en">LIXNOVA</div><h2>两界</h2>
+  <nav><a href="#about">关于我</a><a href="#projects">作品集</a><a href="#journal">手记</a><a href="#footprints">足迹</a><a href="#timeline">成长</a><a href="#collections">收藏室</a></nav>
+  <fieldset><legend>星盘</legend><div id="phases"><button value="auto">随时间</button><button value="0">雪霁</button><button value="50">两界</button><button value="100">霓虹</button></div></fieldset>
+  <fieldset><legend>天气</legend><div id="weather"><button value="clear">晴朗</button><button value="rain">小雨</button><button value="snow">飘雪</button></div></fieldset>
+  <fieldset><legend>动效</legend><div id="quality"><button value="auto">自动</button><button value="low">低</button><button value="mid">中</button><button value="high">高</button><button value="off">静止</button></div></fieldset>
+  <p class="hint">拖动星盘穿行两界，轻触红灯唤起龙息。右上角的时钟显示本地时间。</p>
+  <button id="view">只看风景 <span>⛶</span></button>
+</dialog>
+<dialog id="pages" aria-label="主页栏目">
+<article class="panel" data-page="about" hidden tabindex="-1" aria-label="关于我"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">ABOUT</div><h2>关于我</h2><p>你好，我是 LixNova。这里收藏我的作品、旅途和手记。</p><p>在《两界》里，向左拨动星盘，白龙在雪山间沉睡。向右拨，古城的灯火会一直亮到未来。</p><a href="https://github.com/heapofhope">@heapofhope ↗</a></article>
+<article class="panel" data-page="projects" hidden tabindex="-1" aria-label="作品集"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">PROJECTS</div><h2>作品集</h2>
+<a href="https://github.com/heapofhope/Anvilcraft"><span>Anvilcraft<small>为 DeepSeek Harness 设计的三栏工作台原型，把对话、执行轨迹和文件放在同一个视野里。</small></span>↗</a>
+<a href="https://github.com/heapofhope/heapofhope.github.io"><span>Heap of Hope<small>《两界》的源码。看看白龙、星盘和湖面光影是怎样组合到一起的。</small></span>↗</a>
+</article>
+<article class="panel" data-page="journal" hidden tabindex="-1" aria-label="手记"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">JOURNAL</div><h2>手记</h2><p>这里会收录开发笔记和生活随笔。</p><small>第一篇手记尚未发布。</small></article>
+<article class="panel" data-page="footprints" hidden tabindex="-1" aria-label="足迹"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">FOOTPRINTS</div><h2>足迹</h2><p>留给旅途中的照片、路线和沿途故事。</p><small>旅行相册筹备中。</small></article>
+<article class="panel" data-page="timeline" hidden tabindex="-1" aria-label="成长"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">TIMELINE</div><h2>成长</h2><div class="entry"><time>2026.12</time><div><h3>两界</h3><small>以一盏灯为界，在雪山与未来城之间拨动时光。</small></div></div><div class="entry"><time>2026.12</time><div><h3>希望小镇上线</h3><small>从 GitHub 主页的一张落日横幅，到有晨昏变化的海边屋顶。</small></div></div><a href="https://github.com/heapofhope/Anvilcraft"><time>2026.08</time><span>Anvilcraft ↗<small>第一个公开仓库，尝试把工程工具放进三栏工作台。</small></span></a></article>
+<article class="panel" data-page="collections" hidden tabindex="-1" aria-label="收藏室"><a class="close round" href="#home" aria-label="返回首页">✕</a><div class="en">COLLECTIONS</div><h2>收藏室</h2><p>这个角落留给书、音乐和常用的工具。</p><small>收藏清单整理中。</small></article>
+
+</dialog>
+<script src="light.js?v=1"></script>
+<script src="realms.js?v=1"></script>
+</body>
+</html>
